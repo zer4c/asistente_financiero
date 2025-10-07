@@ -5,10 +5,32 @@ build/
 dist/
 wheels/
 *.egg-info
-__init__.py
 .pyc
 
 # Virtual environments
 .venv
+.env*
+!env.example
 
 .ruff_cache/
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-worspace
+
+# IDE - VSCode
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# DB - local by docker
+database/*
+database-pg/*

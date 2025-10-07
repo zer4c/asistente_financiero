@@ -1,3 +1,4 @@
+from fastapi import HTTPException
 from pydantic import BaseModel
 from typing import Generic, TypeVar
 
@@ -10,3 +11,15 @@ class IResponse(BaseModel, Generic[T]):
     data : T | None = None
     page : int | None = None
     offset : int | None = None
+
+class IResponseException(HTTPException):
+    def __init__(
+        self,
+        status_code: int,
+        detail: str,
+        ok: bool = False,
+        data: T | None = None
+    ):
+        super().__init__(status_code=status_code, detail=detail)
+        self.ok = ok
+        self.data = data
