@@ -14,5 +14,5 @@ async def iniciate_app(app: FastAPI):
 
 app = FastAPI(lifespan=iniciate_app)
 
-app.include_router(user_routes.router, prefix="/user")
+app.include_router(user_routes.router, prefix="/users")
 app.include_router(auth_routes.router, prefix="/auth")
