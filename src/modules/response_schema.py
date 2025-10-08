@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 from pydantic import BaseModel
-from typing import Generic, TypeVar
+from typing import Generic, TypeVar, Dict
 
 T = TypeVar("T")
 
@@ -17,9 +17,10 @@ class IResponseException(HTTPException):
         self,
         status_code: int,
         detail: str,
+        headers: Dict[str,str] | None = None,
         ok: bool = False,
         data: T | None = None
     ):
-        super().__init__(status_code=status_code, detail=detail)
+        super().__init__(status_code=status_code, detail=detail, headers=headers)
         self.ok = ok
         self.data = data
