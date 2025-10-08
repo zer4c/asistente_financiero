@@ -50,7 +50,7 @@ def update_user(uuid: uuid.UUID, session: SessionDep, user_info: UserBase):
     dependencies=[Depends(validate_admin_role)],
 )
 def patch_user(uuid: uuid.UUID, session: SessionDep, user_info: UserPatch):
-    return user_ct.path_user(uuid, session, user_info)
+    return user_ct.patch_user(uuid, session, user_info)
 
 
 @route.delete(
