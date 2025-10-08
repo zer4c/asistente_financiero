@@ -4,10 +4,10 @@ import jwt
 from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
 
-from db.database import SessionDep
-from modules.response_schema import IResponseException
-from modules.users.model import User
 from src.config import ALGORITHM, SECRET_KEY
+from src.db.database import SessionDep
+from src.modules.response_schema import IResponseException
+from src.modules.users.model import User
 
 oauth2 = OAuth2PasswordBearer(tokenUrl="/auth/token")
 TokenDep = Annotated[str, Depends(oauth2)]

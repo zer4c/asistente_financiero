@@ -8,6 +8,7 @@ class UserRole(str, Enum):
     ADMIN = "admin"
     USER = "user"
 
+
 class UserBase(BaseModel):
     name: str
     email: EmailStr

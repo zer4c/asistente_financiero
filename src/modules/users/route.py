@@ -2,10 +2,15 @@ import uuid
 
 from fastapi import APIRouter, Depends, status
 
-import modules.users.controller as user_ct
-from db.database import SessionDep
-from modules.dependencies import CurrentUser, validate_admin_role
-from modules.users.schema import UserBase, UserPatch, UserResetPassword, UserUpdateMe
+import src.modules.users.controller as user_ct
+from src.db.database import SessionDep
+from src.modules.dependencies import CurrentUser, validate_admin_role
+from src.modules.users.schema import (
+    UserBase,
+    UserPatch,
+    UserResetPassword,
+    UserUpdateMe,
+)
 
 route = APIRouter()
 

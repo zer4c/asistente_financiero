@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import jwt
 from pwdlib import PasswordHash
 
-from config import ACCESS_TOKEN_EXPIRE_MINUTES, ALGORITHM, SECRET_KEY
+from src.config import ACCESS_TOKEN_EXPIRE_MINUTES, ALGORITHM, SECRET_KEY
 
 __hasher = PasswordHash.recommended()
 

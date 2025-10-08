@@ -1,12 +1,11 @@
 import uuid
 
-from response_schema import IResponse, IResponseException
-
-import modules.users.service as user_serv
-from db.database import SessionDep
-from modules.auth.jwt import verify_password
-from modules.dependencies import CurrentUser
-from modules.users.schema import (
+import src.modules.users.service as user_serv
+from src.db.database import SessionDep
+from src.modules.auth.jwt import verify_password
+from src.modules.dependencies import CurrentUser
+from src.modules.response_schema import IResponse, IResponseException
+from src.modules.users.schema import (
     UserBase,
     UserPatch,
     UserResetPassword,

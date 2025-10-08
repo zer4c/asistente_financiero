@@ -3,10 +3,10 @@ from typing import Annotated
 from fastapi import Depends
 from fastapi.security import OAuth2PasswordRequestForm
 
-import modules.auth.jwt as auth_jwt
-import modules.users.service as user_service
-from db.database import SessionDep
-from modules.response_schema import IResponseException
+import src.modules.auth.jwt as auth_jwt
+import src.modules.users.service as user_service
+from src.db.database import SessionDep
+from src.modules.response_schema import IResponseException
 
 
 def login_token(
