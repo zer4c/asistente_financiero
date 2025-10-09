@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 
 class IncomeBase(BaseModel):
-    type_income: str
+    income_category_id: uuid.UUID
     date: datetime
     amount: float
     notes: str | None = None
@@ -17,7 +17,7 @@ class IncomeResp(IncomeBase):
 
 
 class IncomePatch(BaseModel):
-    type_income: str | None = None
+    income_category_id: uuid.UUID | None = None
     date: datetime | None = None
     amount: float | None = None
     notes: str | None = None
@@ -26,3 +26,7 @@ class IncomePatch(BaseModel):
 class IncomeCategoryCreate(BaseModel):
     type_income: str
     description: str
+
+
+class IncomeCategoryResp(IncomeCategoryCreate):
+    category_income_id: uuid.UUID

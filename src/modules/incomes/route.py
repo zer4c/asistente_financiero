@@ -29,12 +29,14 @@ def update_income_category(info_category: IncomeCategoryCreate, session: Session
 
 
 @route.delete(
-    "/category/{type_income}",
+    "/category/{category_income_id}",  # ✅ CAMBIO: Nombre del parámetro más claro
     status_code=status.HTTP_200_OK,
     dependencies=[Depends(validate_admin_role)],
 )
-def delete_income_category(type_income: str, session: SessionDep):
-    return incomes_ct.delete_income_category(type_income, session)
+def delete_income_category(
+    category_income_id: uuid.UUID, session: SessionDep
+):  # ✅ CAMBIO
+    return incomes_ct.delete_income_category(category_income_id, session)
 
 
 @route.get(
@@ -51,9 +53,14 @@ def create_income(info_income: IncomeBase, session: SessionDep, curr_user: Curre
     return incomes_ct.create_income(info_income, session, curr_user)
 
 
-@route.patch("/", status_code=status.HTTP_200_OK)
-def patch_income(info_income: IncomePatch, session: SessionDep, curr_user: CurrentUser):
-    return incomes_ct.patch_income(info_income, session, curr_user)
+@route.patch("/{income_id}", status_code=status.HTTP_200_OK)
+def patch_income(
+    income_id: uuid.UUID,
+    info_income: IncomePatch,
+    session: SessionDep,
+    curr_user: CurrentUser,
+):
+    return incomes_ct.patch_income(income_id, info_income, session, curr_user)
 
 
 @route.get("/", status_code=status.HTTP_200_OK)
