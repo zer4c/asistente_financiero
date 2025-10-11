@@ -57,7 +57,7 @@ def get_all_income_categories(session: SessionDep):
 
 def create_income(info_income: IncomeBase, session: SessionDep, curr_user: CurrentUser):
     category = income_serv.get_income_category_by_id(
-        info_income.income_category_id, session
+        info_income.category_income_id, session
     )
     if not category:
         return IResponseException(status_code=404, detail="Category not found")
