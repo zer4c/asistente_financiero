@@ -5,6 +5,7 @@ from sqlmodel import Session, SQLModel, create_engine, select
 from src.modules.users.model import User
 from datetime import datetime
 from src.config import DATABASE_URL, SU_EMAIL, SU_PASSWORD, SU_USER
+from src.modules.auth.jwt import get_password_hash
 
 # echo para logs en dev, no quitar
 engine = create_engine(DATABASE_URL, echo=True)
@@ -23,7 +24,7 @@ def iniciate_database():
             superuser = User(
                 email=SU_EMAIL,
                 name=SU_USER,
-                password=SU_PASSWORD,
+                password=get_password_hash(SU_PASSWORD),
                 role="admin",
                 created_at=datetime.now(),
                 updated_at=datetime.now(),

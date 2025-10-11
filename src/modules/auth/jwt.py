@@ -10,7 +10,7 @@ __hasher = PasswordHash.recommended()
 
 def create_access_token(user_id: str):
     time_loc = datetime.now()
-    expiration = time_loc + timedelta(hours=ACCESS_TOKEN_EXPIRE_MINUTES)
+    expiration = time_loc + timedelta(hours=int(ACCESS_TOKEN_EXPIRE_MINUTES))
     payload = {"sub": str(user_id), "exp": expiration, "iat": time_loc}
     token = jwt.encode(payload, key=SECRET_KEY, algorithm=ALGORITHM)
     return token

@@ -5,7 +5,7 @@ from typing import List, Optional
 from sqlmodel import delete, func, select, update
 
 from src.db.database import SessionDep
-from src.modules.auth.jwt import get_password_hash
+from src.modules.auth.jwt import get_password_hash, verify_password
 from src.modules.dependencies import CurrentUser
 from src.modules.response_schema import IResponseException
 from src.modules.users.model import User
@@ -152,3 +152,16 @@ def delete_user_me(session: SessionDep, current_user: CurrentUser) -> None:
     except Exception:
         session.rollback()
         raise IResponseException(status_code=400, detail="Error on database")
+
+
+def authenticate(session: SessionDep, email: str, password: str) -> Optional[UserResp]:
+    try:
+        user = session.exec(select(User).where(User.email == email)).first()
+        print(user)
+        if verify_password(password, user.password):
+            print("nose")
+            return UserResp(**user.model_dump())
+        return None
+    except Exception:
+        session.rollback()
+        raise IResponseException(status_code=400, detail="Erroooor on database")

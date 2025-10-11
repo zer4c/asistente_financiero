@@ -1,12 +1,10 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordRequestForm
 
 import src.modules.auth.controller as auth_ct
 from src.db.database import SessionDep
-
-oauth2 = OAuth2PasswordBearer(tokenUrl="/token")
 
 route = APIRouter()
 
