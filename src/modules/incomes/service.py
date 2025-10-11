@@ -118,7 +118,6 @@ def create_income(
             **info_income.model_dump(),
             user_id=curr_user.user_id,
         )
-        print(income)
         session.add(income)
         session.commit()
         session.refresh(income)

@@ -29,13 +29,11 @@ def update_income_category(info_category: IncomeCategoryCreate, session: Session
 
 
 @route.delete(
-    "/category/{category_income_id}",  
+    "/category/{category_income_id}",
     status_code=status.HTTP_200_OK,
     dependencies=[Depends(validate_admin_role)],
 )
-def delete_income_category(
-    category_income_id: uuid.UUID, session: SessionDep
-):  
+def delete_income_category(category_income_id: uuid.UUID, session: SessionDep):
     return incomes_ct.delete_income_category(category_income_id, session)
 
 

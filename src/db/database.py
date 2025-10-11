@@ -1,11 +1,12 @@
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import Depends
 from sqlmodel import Session, SQLModel, create_engine, select
-from src.modules.users.model import User
-from datetime import datetime
+
 from src.config import DATABASE_URL, SU_EMAIL, SU_PASSWORD, SU_USER
 from src.modules.auth.jwt import get_password_hash
+from src.modules.users.model import User
 
 # echo para logs en dev, no quitar
 engine = create_engine(DATABASE_URL, echo=True)
@@ -15,11 +16,9 @@ def iniciate_database():
     SQLModel.metadata.create_all(engine)
     with Session(engine) as session:
         try:
-            user_admin = session.exec(
-                select(User).where(User.role == "admin")).first()
+            user_admin = session.exec(select(User).where(User.role == "admin")).first()
 
             if user_admin:
-                print("exist")
                 return
             superuser = User(
                 email=SU_EMAIL,
